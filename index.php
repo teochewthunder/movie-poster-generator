@@ -82,8 +82,8 @@ if (isset($_POST["btSubmit"]))
 	$reviews_color = $_POST["txtReviews_color"];
 	$reviews_bgcolor = $_POST["txtReviews_bgcolor"];
 
-	$key = "xxx";
-	$org = "org-xxx";
+	$key = "sk-xxx";
+	$org = "org-FUOhDblZb1pxvaY6YylF54gl";
 	$url = 'https://api.openai.com/v1/chat/completions';  
 
 	$headers = [
@@ -99,9 +99,12 @@ if (isset($_POST["btSubmit"]))
 	$messages[] = $obj;
 		
 	$data = [];
-	$data["model"] = "gpt-3.5-turbo";
+	$data["model"] = "gpt-4o-mini";
 	$data["messages"] = $messages;
 	$data["max_tokens"] = 1000;
+	$data["response_format"] = [
+	    "type" => "json_object"
+	];
 
 	$curl = curl_init($url);
 	curl_setopt($curl, CURLOPT_POST, 1);
